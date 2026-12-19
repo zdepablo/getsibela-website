@@ -1,6 +1,6 @@
 # CLAUDE.md — getsibela-website
 
-Rules for agents working in this repo. Common Buzz rules live in `C:/Users/zesar/.buzz/CLAUDE.md`.
+Rules for agents working in this repo. Common team rules are maintained outside this repo.
 
 ## Worktrees
 - Work in your own worktree: `work/getsibela-website-<agent>`. Do not edit in `work/getsibela-website` (the main copy).
