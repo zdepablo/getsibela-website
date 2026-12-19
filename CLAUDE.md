@@ -1,33 +1,38 @@
 # CLAUDE.md — getsibela-website
 
-Reglas para agentes que trabajan en este repo. Las reglas comunes de Buzz están en `C:/Users/zesar/.buzz/CLAUDE.md`. Algunas reglas se trasladaron desde el repo HerIA cuando aplican aquí; las específicas de HerIA (ElevenLabs, agente de voz, Workers de la app) no se aplican.
+Rules for agents working in this repo. Common Buzz rules live in `C:/Users/zesar/.buzz/CLAUDE.md`.
 
 ## Worktrees
-- Trabaja en tu worktree: `work/getsibela-website-<agente>` (`getsibela-website-ingenieria`, `getsibela-website-cloud`, `getsibela-website-devops`). No edites en `work/getsibela-website` (copia principal).
-- Al empezar una tarea: `git fetch origin` y `git switch -c <tipo>/<tema> origin/main`.
+- Work in your own worktree: `work/getsibela-website-<agent>`. Do not edit in `work/getsibela-website` (the main copy).
+- At the start of a task: `git fetch origin`, then create your branch from the base branch described under Branches.
 
-## Ramas y PRs
-- Cada tarea va en su propia rama `<tipo>/<tema>`, creada desde `origin/main`.
-- Todo llega a `main` por PR. No empujes directamente a `main`.
-- La PR lleva `Closes #N` para enlazar la issue.
-- Documenta en la PR qué checks cubre y cómo ejecutarlos en local.
-- Antes de hacer push, ejecuta los checks que existan en el proyecto (build, tests). Si no hay ninguno todavía, dilo en la PR.
-- No añadas cambios que no estén descritos en la propuesta; si aparecen, menciónalos en la PR.
+## Branches
+- Branches: `dev` (integration), `release/<version>` (release candidates) and `main` (production).
+- Each task goes in its own branch `<type>/<topic>`, created from `origin/dev`, and merged into `dev` through a PR.
+- Release branches `release/<version>` are created from `dev` and merged into `main` through a PR.
+- Nothing is pushed directly to `dev` or `main`.
 
-## Seguridad y secretos
-- No expongas secretos al cliente, en logs ni en Git. Guárdalos en el gestor de secretos del proyecto, nunca en el repo.
-- Cualquier cambio en secretos o variables de entorno de CI se consulta antes con zdepablo.
-- Los cambios en middleware de seguridad (guards de origen, auth, rate limiting, headers) requieren revisión cruzada antes del merge.
+## Pull requests
+- Link the issue with `Closes #N`.
+- Document in the PR which checks it covers and how to run them locally.
+- Before pushing, run the project's checks (build, tests). If none exist yet, say so in the PR.
+- Do not add changes that are not described in the proposal; if any appear, mention them in the PR.
 
-## Nombres y CI
-- Nombre visible de workflows y jobs en inglés. Los steps pueden estar en español.
-- Un workflow que solo se lanza con `workflow_dispatch` lleva el sufijo «(manual)».
-- «Preview» se reserva para el despliegue de preview. No renombres ficheros de workflow ni secretos sin acuerdo previo.
+## Security and secrets
+- Never expose secrets to the client, in logs or in Git. Store them in the project's secret manager, never in the repo.
+- Changes to CI secrets or environment variables are checked with zdepablo first.
+- Changes to security middleware (origin guards, auth, rate limiting, headers) need a cross-review before merge.
 
-## Build y artefactos
-- No edites carpetas generadas (`dist/`, `node_modules/`) ni las subas a Git.
-- Actualiza este fichero solo cuando cambie el flujo de desarrollo (nuevos comandos, convenciones o despliegue).
+## Naming and CI
+- Workflow and job names are visible and in English. Steps are in English too.
+- A workflow that runs only through `workflow_dispatch` gets the suffix "(manual)".
+- "Preview" is reserved for the preview deployment. Do not rename workflow files or secrets without prior agreement.
+- Infrastructure and code are written in English. Spanish is only for content.
 
-## Estado actual
-- El repo tiene solo un README inicial. El contenido del sitio aún no existe; no asumas stack ni comandos hasta que haya un cambio que los defina.
-- Si el sitio se despliega en Cloudflare, usa el CLI `cf` si no hay configuración de Wrangler; el detalle se documentará cuando haya despliegue.
+## Build and generated files
+- Do not edit generated folders (`dist/`, `node_modules/`) and do not commit them.
+- Update this file only when the development workflow changes (new commands, conventions or deployment).
+
+## Current state
+- The repo has only an initial README. The site content does not exist yet, so do not assume a stack or commands until a change defines them.
+- If the site is deployed to Cloudflare without a Wrangler config, use the `cf` CLI; document the details when deployment exists.
