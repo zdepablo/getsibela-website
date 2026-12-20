@@ -4,11 +4,6 @@ on:
   pull_request:
     branches: [dev]
   workflow_dispatch:
-    inputs:
-      note:
-        description: "Manual run note (no deploy happens in this workflow yet)"
-        required: false
-        default: ""
 
 permissions:
   contents: read
@@ -18,7 +13,7 @@ jobs:
     name: Build static landing
     runs-on: ubuntu-latest
     env:
-      # Pinned Node version, shared with Cloudflare Pages (NODE_VERSION). Keep in sync with .nvmrc once it exists.
+      # Pinned Node version, shared with Cloudflare Pages (NODE_VERSION). Switch to node-version-file: .nvmrc once that file exists.
       NODE_VERSION: "22"
     steps:
       - name: Check out repository
@@ -46,3 +41,42 @@ jobs:
           path: dist/
           if-no-files-found: error
           retention-days: 7
+
+  deploy:
+    name: Deploy to Pages (manual)
+    needs: build
+    # Manual run only, from main (production branch), inside the protected environment.
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://getsibela.com
+    permissions:
+      contents: read
+      deployments: write
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+        env:
+          NODE_VERSION: "22"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Publish to Cloudflare Pages
+        uses: cloudflare/pages-action@v1
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          projectName: getsibela-website
+          directory: dist
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
