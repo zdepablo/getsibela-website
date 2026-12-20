@@ -3,6 +3,9 @@ import "../tokens.css";
 import "../landing.css";
 import youngSerif from "../assets/fonts/young-serif-latin.woff2?url";
 import figtree from "../assets/fonts/figtree-latin.woff2?url";
+import { legalLine } from "../legal.js";
+const legalEs = legalLine(import.meta.env, "es");
+const legalEn = legalLine(import.meta.env, "en");
 ---
 <!doctype html>
 <html lang="es">
@@ -97,7 +100,7 @@ import figtree from "../assets/fonts/figtree-latin.woff2?url";
   <footer class="foot">
     <p class="motto" data-i18n="motto">Escucha. Pregunta. Descubre.</p>
     <p class="note">© 2026 Sibela</p>
-    <p class="note legal" data-i18n="legal">[Texto legal y aviso de privacidad: pendiente de revisión del abogado]</p>
+    <p class="note legal" data-i18n="legal" data-en={legalEn}>{legalEs}</p>
   </footer>
 </body>
 </html>
