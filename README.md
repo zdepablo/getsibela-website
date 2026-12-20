@@ -1,11 +1,13 @@
 # getsibela-website
 
-Landing de captación de Sibela (#249). HTML y CSS estáticos, sin build; textos ES/EN con selector (`src/i18n.js`, el español vive en `index.html`).
+Landing de captación de Sibela (#249). Astro estático (`dist/`); textos ES/EN con selector (`src/i18n.js`, el español vive en `src/pages/index.astro`).
 
 ## Ver en local
 
 ```sh
-npx serve .
+npm ci
+npm run dev      # desarrollo
+npm run build    # genera dist/
 ```
 
 ## Design system «Noche y voz»
@@ -15,7 +17,7 @@ npx serve .
 ## Pendiente
 
 - Formulario sin conectar (botón desactivado): #248.
-- Aviso de privacidad y razón social del pie: #232.
+- Aviso de privacidad y razón social del pie: #232 (placeholder visible «pendiente de revisión del abogado»; no se redacta texto legal aquí).
 - Cabecera: provisional hasta tener el Doc de #247 (cabecera B).
 - Medición básica y Lighthouse móvil ≥ 90: siguiente tramo.
 - No hay tests ni CI propios todavía.

@@ -1,4 +1,4 @@
-// Textos ES/EN. El español vive en index.html (sin JS se ve en español).
+// Textos ES/EN. El español vive en src/pages/index.astro (sin JS se ve en español).
 const en = {
   skip: "Skip to content",
   h1: "Every corner, ready to tell its story",
@@ -21,7 +21,8 @@ const en = {
   fName: "Name", fEmail: "Email", fOrg: "Organization", fType: "Type of site", fMsg: "Message (optional)",
   t1: "Museum or monument", t2: "Town council or tourist office", t3: "Church or parish", t4: "Other",
   consent: "By submitting this form, you agree we may use your data to respond to your inquiry.",
-  send: "Send"
+  send: "Send",
+  legal: "[Legal text and privacy notice: pending review by the lawyer]"
 };
 const nodes = [...document.querySelectorAll("[data-i18n]")];
 const es = Object.fromEntries(nodes.map((n) => [n.dataset.i18n, n.textContent]));
