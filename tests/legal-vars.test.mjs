@@ -7,7 +7,7 @@ import { join } from "node:path";
 
 const VARS = {
   PUBLIC_CONTROLLER_NAME: "Responsable de Prueba SL",
-  PUBLIC_PRIVACY_EMAIL: "privacidad@example.test",
+  PUBLIC_CONTACT_EMAIL: "privacidad@example.test",
   PUBLIC_RETENTION: "12 meses de prueba",
 };
 
@@ -36,7 +36,7 @@ test("with all variables, values appear in ES and EN and no placeholder is left"
 test("without variables, marked placeholders are shown and nothing is broken", () => {
   const html = build({});
   broken(html);
-  for (const m of ["[pendiente: responsable]", "[pendiente: correo de privacidad]", "[pendiente: plazo de conservación]", "[pending: data controller]"]) {
+  for (const m of ["[pendiente: responsable]", "[pendiente: correo de contacto]", "[pendiente: plazo de conservación]", "[pending: data controller]"]) {
     assert.ok(html.includes(m), `missing placeholder: ${m}`);
   }
 });
@@ -45,7 +45,7 @@ test("one missing variable only placeholders that one", () => {
   const { PUBLIC_RETENTION, ...rest } = VARS;
   const html = build(rest);
   broken(html);
-  assert.ok(html.includes(VARS.PUBLIC_PRIVACY_EMAIL));
+  assert.ok(html.includes(VARS.PUBLIC_CONTACT_EMAIL));
   assert.ok(html.includes("[pendiente: plazo de conservación]"));
   assert.ok(!html.includes("[pendiente: responsable]"));
 });
