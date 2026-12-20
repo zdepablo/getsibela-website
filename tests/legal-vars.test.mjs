@@ -14,7 +14,8 @@ const VARS = {
 function build(extraEnv) {
   const out = mkdtempSync(join(tmpdir(), "sibela-"));
   const env = { ...process.env, ...extraEnv };
-  for (const k of Object.keys(VARS)) if (!(k in extraEnv)) delete env[k];
+  // Empty (not deleted): process env wins over any local .env that Astro would also read.
+  for (const k of Object.keys(VARS)) if (!(k in extraEnv)) env[k] = "";
   execFileSync(process.execPath, ["node_modules/astro/astro.js", "build", "--outDir", out], { env, stdio: "pipe" });
   const html = readFileSync(join(out, "index.html"), "utf8");
   rmSync(out, { recursive: true, force: true });
