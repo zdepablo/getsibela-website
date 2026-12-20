@@ -1,0 +1,48 @@
+name: Landing build and checks
+
+on:
+  pull_request:
+    branches: [dev]
+  workflow_dispatch:
+    inputs:
+      note:
+        description: "Manual run note (no deploy happens in this workflow yet)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build static landing
+    runs-on: ubuntu-latest
+    env:
+      # Pinned Node version, shared with Cloudflare Pages (NODE_VERSION). Keep in sync with .nvmrc once it exists.
+      NODE_VERSION: "22"
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Check build output
+        run: test -f dist/index.html
+
+      - name: Upload dist artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: landing-dist
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
