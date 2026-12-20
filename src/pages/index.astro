@@ -1,13 +1,106 @@
 ---
-// Minimal skeleton. The real landing arrives in #90 (feat/landing).
+import "../tokens.css";
+import "../landing.css";
+import youngSerif from "../assets/fonts/young-serif-latin.woff2?url";
+import figtree from "../assets/fonts/figtree-latin.woff2?url";
+import { legalLine } from "../legal.js";
+const legalEs = legalLine(import.meta.env, "es");
+const legalEn = legalLine(import.meta.env, "en");
 ---
+<!doctype html>
 <html lang="es">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Sibela</title>
-  </head>
-  <body>
-    <h1>Sibela</h1>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sibela · Cada rincón, listo para contarte su historia</title>
+  <meta name="description" content="Sibela convierte cualquier espacio en una audioguía conversacional. Tus visitantes escuchan, preguntan y descubren, a su ritmo y en su idioma.">
+  <link rel="preload" href={youngSerif} as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href={figtree} as="font" type="font/woff2" crossorigin>
+  <script>import "../i18n.js";</script>
+</head>
+<body>
+  <a class="skip" href="#contenido" data-i18n="skip">Saltar al contenido</a>
+  <header class="top">
+    <a class="brand" href="/" aria-label="Sibela">
+      <svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="9" fill="var(--mark-bg)"/><circle cx="14" cy="14" r="8" fill="none" stroke="var(--mark-ring)" stroke-opacity=".2" stroke-width="3"/><circle cx="14" cy="14" r="6.5" fill="none" stroke="var(--mark-ring)" stroke-width="2"/></svg>
+      <span>Sibela</span>
+    </a>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" data-set-lang="es" aria-pressed="true">ES</button>
+      <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="hero">
+      <svg class="orb" viewBox="0 0 156 156" aria-hidden="true">
+        <circle cx="78" cy="78" r="78" fill="var(--orb-idle-halo-3)"/>
+        <circle cx="78" cy="78" r="62" fill="var(--orb-idle-halo-2)"/>
+        <circle cx="78" cy="78" r="48" fill="var(--orb-idle-halo-1)"/>
+        <circle cx="78" cy="78" r="38" fill="var(--orb-idle-core)"/>
+        <g fill="var(--orb-idle-bar)"><circle cx="62" cy="78" r="3"/><circle cx="70" cy="78" r="3"/><circle cx="78" cy="78" r="3"/><circle cx="86" cy="78" r="3"/><circle cx="94" cy="78" r="3"/></g>
+      </svg>
+      <h1 data-i18n="h1">Cada rincón, listo para contarte su historia</h1>
+      <p class="lead" data-i18n="lead">Sibela convierte cualquier espacio en una audioguía conversacional. Tus visitantes escuchan, preguntan y descubren, a su ritmo y en su idioma.</p>
+      <a class="btn" href="#contacto" data-i18n="cta">Solicita una demo</a>
+      <p class="motto" data-i18n="motto">Escucha. Pregunta. Descubre.</p>
+    </section>
+
+    <section aria-labelledby="valor">
+      <h2 id="valor" data-i18n="valueTitle">Escucha. Pregunta. Descubre.</h2>
+      <ul class="values">
+        <li><strong data-i18n="v1h">Escucha.</strong> <span data-i18n="v1">Narración guiada por el lugar, sin guion rígido ni folleto que leer.</span></li>
+        <li><strong data-i18n="v2h">Pregunta.</strong> <span data-i18n="v2">Cada visitante puede preguntar lo que le interese y recibir una respuesta al momento, con la voz de Sibela.</span></li>
+        <li><strong data-i18n="v3h">Descubre.</strong> <span data-i18n="v3">La conversación se adapta: más detalle para quien lo pide, lo esencial para quien tiene prisa.</span></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="como">
+      <h2 id="como" data-i18n="howTitle">Cómo funciona</h2>
+      <ol class="steps">
+        <li data-i18n="s1">Se activa Sibela en tu espacio.</li>
+        <li data-i18n="s2">El visitante escucha la introducción y pregunta lo que quiera, por voz.</li>
+        <li data-i18n="s3">Sibela responde con la información del lugar, en varios idiomas.</li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="para-quien">
+      <h2 id="para-quien" data-i18n="forTitle">Para quién es</h2>
+      <p data-i18n="forLead">Pensado para espacios con historia que contar y visitantes que quieren algo más que un cartel:</p>
+      <ul class="audience">
+        <li data-i18n="a1">Museos y otros monumentos</li>
+        <li data-i18n="a2">Ayuntamientos y oficinas de turismo</li>
+        <li data-i18n="a3">Iglesias y parroquias</li>
+      </ul>
+      <p data-i18n="forOther">¿Tu espacio es distinto? Cuéntanoslo en el formulario.</p>
+    </section>
+
+    <section id="contacto" aria-labelledby="contacto-h">
+      <h2 id="contacto-h" data-i18n="formTitle">Solicita una demo</h2>
+      <!-- El envío se conecta en #248. Sin action ni script de envío. -->
+      <form class="form" novalidate>
+        <label><span data-i18n="fName">Nombre</span><input name="name" autocomplete="name" required></label>
+        <label><span data-i18n="fEmail">Email</span><input name="email" type="email" autocomplete="email" required></label>
+        <label><span data-i18n="fOrg">Organización</span><input name="org" autocomplete="organization"></label>
+        <label><span data-i18n="fType">Tipo de espacio</span>
+          <select name="type">
+            <option value="museo" data-i18n="t1">Museo o monumento</option>
+            <option value="ayuntamiento" data-i18n="t2">Ayuntamiento u oficina de turismo</option>
+            <option value="iglesia" data-i18n="t3">Iglesia o parroquia</option>
+            <option value="otro" data-i18n="t4">Otro</option>
+          </select>
+        </label>
+        <label><span data-i18n="fMsg">Mensaje (opcional)</span><textarea name="message" rows="4"></textarea></label>
+        <p class="note" data-i18n="consent">Al enviar este formulario aceptas que usemos tus datos para responder a tu consulta.</p>
+        <button class="btn" type="submit" disabled data-i18n="send">Enviar</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p class="motto" data-i18n="motto">Escucha. Pregunta. Descubre.</p>
+    <p class="note">© 2026 Sibela</p>
+    <p class="note legal" data-i18n="legal" data-en={legalEn}>{legalEs}</p>
+  </footer>
+</body>
 </html>

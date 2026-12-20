@@ -1,0 +1,160 @@
+/*
+ * Tokens de la dirección visual «Noche y voz» (#83). Única fuente de colores, letras y medidas.
+ * Reglas de uso: docs/marca/guia-visual.md
+ */
+
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("./assets/fonts/figtree-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("./assets/fonts/figtree-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Young Serif";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./assets/fonts/young-serif-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Young Serif";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./assets/fonts/young-serif-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  color-scheme: light dark;
+
+  /* Color: día */
+  --color-bg: #F6F3F9;
+  --color-surface: #FFFFFF;
+  --color-ink: #1E1230;
+  --color-muted: #5D5070;
+  --color-primary: #4B2466;
+  --color-on-primary: #FFFFFF;
+  --color-lantern: #FFB347;
+  --color-line: #DBD0E6;
+  --color-error: #A3283A;
+  --color-error-bg: #FDECEE;
+
+  /* Logo */
+  --mark-bg: #4B2466;
+  --mark-ring: #FFFFFF;
+
+  /* Orbe: día. idle sirve también para conectando y escuchando */
+  --orb-idle-halo-1: #FFFFFF;
+  --orb-idle-halo-2: #E8DEF2;
+  --orb-idle-halo-3: #D8C8E8;
+  --orb-idle-core: #4B2466;
+  --orb-idle-bar: #FFFFFF;
+  --orb-idle-ring: #4B2466;
+  --orb-user-halo-1: #FFFFFF;
+  --orb-user-halo-2: #D8C2F0;
+  --orb-user-halo-3: #B99BDB;
+  --orb-user-core: #4B2466;
+  --orb-user-bar: #FFFFFF;
+  --orb-user-ring: #4B2466;
+  --orb-guide-halo-1: #FFC470;
+  --orb-guide-halo-2: #FFB347;
+  --orb-guide-halo-3: #F5A233;
+  --orb-guide-core: #4B2466;
+  --orb-guide-bar: #FFB347;
+  --orb-guide-ring: #4B2466;
+
+  /* Pegatina: no cambia con el modo oscuro */
+  --sticker-bg: #FFB347;
+  --sticker-ink: #1E1230;
+  --sticker-accent: #4B2466;
+  --sticker-footer-bg: #1E1230;
+  --sticker-footer-ink: #F8F2FF;
+
+  /* Tipografía */
+  --font-display: "Young Serif", Georgia, serif;
+  --font-body: "Figtree", "Segoe UI", system-ui, sans-serif;
+  --text-note: 0.8125rem;
+  --text-body: 0.9375rem;
+  --text-large: 1.125rem;
+  --text-status: 1.1875rem;
+  --text-tagline: clamp(1.5rem, 7.4vw, 2rem);
+  --leading-tight: 1.12;
+  --leading-body: 1.45;
+
+  /* Espaciado */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-page-x: 1.375rem;
+
+  /* Formas y medidas */
+  --radius-field: 0.75rem;
+  --radius-button: 1.0625rem;
+  --radius-round: 50%;
+  --size-touch: 2.75rem;
+  --size-button: 3.5rem;
+  --size-column: 28.75rem;
+  --size-orb: 9.75rem;
+  --size-orb-core: 4.75rem;
+
+  /* Movimiento del orbe */
+  --motion-connecting: 1.5s;
+  --motion-listening: 2.4s;
+  --motion-user: 1.15s;
+  --motion-guide: 1.6s;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #1E1230;
+    --color-surface: #2B1B43;
+    --color-ink: #F8F2FF;
+    --color-muted: #C4B4D8;
+    --color-primary: #C7A6F2;
+    --color-on-primary: #1E1230;
+    --color-line: #4D3A6B;
+    --color-error: #FF9AA6;
+    --color-error-bg: #3D1A2B;
+
+    --mark-bg: #FFB347;
+    --mark-ring: #1E1230;
+
+    --orb-idle-halo-1: #4B2C70;
+    --orb-idle-halo-2: #34204F;
+    --orb-idle-halo-3: #2B1B43;
+    --orb-idle-core: #C7A6F2;
+    --orb-idle-bar: #1E1230;
+    --orb-idle-ring: #C7A6F2;
+    --orb-user-halo-1: #7A55A8;
+    --orb-user-halo-2: #5B3A85;
+    --orb-user-halo-3: #432866;
+    --orb-user-core: #C7A6F2;
+    --orb-user-bar: #1E1230;
+    --orb-user-ring: #C7A6F2;
+    --orb-guide-halo-1: #FFC470;
+    --orb-guide-halo-2: #FFB347;
+    --orb-guide-halo-3: #F5A233;
+    --orb-guide-core: #2B1B43;
+    --orb-guide-bar: #FFB347;
+    --orb-guide-ring: #FFB347;
+  }
+}
