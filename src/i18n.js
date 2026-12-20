@@ -21,10 +21,11 @@ const en = {
   fName: "Name", fEmail: "Email", fOrg: "Organization", fType: "Type of site", fMsg: "Message (optional)",
   t1: "Museum or monument", t2: "Town council or tourist office", t3: "Church or parish", t4: "Other",
   consent: "By submitting this form, you agree we may use your data to respond to your inquiry.",
-  send: "Send",
-  legal: "[Legal text and privacy notice: pending review by the lawyer]"
+  send: "Send"
 };
 const nodes = [...document.querySelectorAll("[data-i18n]")];
+// Nodes with data-en carry their own English text (built at build time from env variables).
+for (const n of nodes) if (n.dataset.en) en[n.dataset.i18n] = n.dataset.en;
 const es = Object.fromEntries(nodes.map((n) => [n.dataset.i18n, n.textContent]));
 const titles = { es: document.title, en: "Sibela · Every corner, ready to tell its story" };
 
