@@ -14,8 +14,9 @@ before(() => {
 });
 after(() => rmSync(out, { recursive: true, force: true }));
 
-test("/ is Spanish and /en/ is English, rendered without JS", () => {
-  const es = read("index.html");
+test("/ and /es/ are Spanish, /en/ is English, rendered without JS", () => {
+  const es = read("es/index.html");
+  assert.equal(read("index.html"), es);
   const en = read("en/index.html");
   assert.match(es, /<html lang="es"/);
   assert.match(es, /Cada rincón, listo para contarte su historia/);
@@ -26,14 +27,15 @@ test("/ is Spanish and /en/ is English, rendered without JS", () => {
 });
 
 test("each page has its own canonical and the full hreflang set", () => {
-  const es = read("index.html");
+  const es = read("es/index.html");
   const en = read("en/index.html");
-  assert.match(es, /<link rel="canonical" href="https:\/\/getsibela\.com\/">/);
+  // "/" serves the same Spanish page, so its canonical also points to /es/.
+  assert.match(es, /<link rel="canonical" href="https:\/\/getsibela\.com\/es\/">/);
   assert.match(en, /<link rel="canonical" href="https:\/\/getsibela\.com\/en\/">/);
   for (const html of [es, en]) {
-    assert.match(html, /hreflang="es" href="https:\/\/getsibela\.com\/"/);
+    assert.match(html, /hreflang="es" href="https:\/\/getsibela\.com\/es\/"/);
     assert.match(html, /hreflang="en" href="https:\/\/getsibela\.com\/en\/"/);
-    assert.match(html, /hreflang="x-default" href="https:\/\/getsibela\.com\/"/);
+    assert.match(html, /hreflang="x-default" href="https:\/\/getsibela\.com\/es\/"/);
   }
 });
 
@@ -49,6 +51,6 @@ test("robots.txt and sitemap.xml point at the production host", () => {
   assert.match(robots, /User-agent: \*/);
   assert.match(robots, /Sitemap: https:\/\/getsibela\.com\/sitemap\.xml/);
   const sitemap = read("sitemap.xml");
-  assert.match(sitemap, /<loc>https:\/\/getsibela\.com\/<\/loc>/);
+  assert.match(sitemap, /<loc>https:\/\/getsibela\.com\/es\/<\/loc>/);
   assert.match(sitemap, /<loc>https:\/\/getsibela\.com\/en\/<\/loc>/);
 });

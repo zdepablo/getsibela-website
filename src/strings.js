@@ -1,6 +1,7 @@
 // Landing texts per language. Both languages are rendered at build time (no JS needed).
 export const SITE = "https://getsibela.com";
-export const PATHS = { es: "/", en: "/en/" };
+// "/" also serves Spanish (default entry); its canonical points to /es/.
+export const PATHS = { es: "/es/", en: "/en/" };
 
 export const strings = {
   es: {
