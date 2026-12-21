@@ -7,17 +7,17 @@ body { margin: 0; background: var(--color-bg); color: var(--color-ink); font: 40
 .brand { display: flex; align-items: center; gap: 0.33em; font: 400 var(--text-large)/1 var(--font-display); color: var(--color-ink); text-decoration: none; }
 .mark { width: 1.75rem; height: 1.75rem; margin-right: var(--space-2); }
 .lang { display: flex; }
-.lang button { min-height: var(--size-touch); min-width: var(--size-touch); background: var(--color-surface); color: var(--color-ink); border: 2px solid var(--color-primary); font: 700 var(--text-body) var(--font-body); cursor: pointer; }
-.lang button:first-child { border-radius: var(--radius-field) 0 0 var(--radius-field); }
-.lang button:last-child { border-radius: 0 var(--radius-field) var(--radius-field) 0; border-left: 0; }
-.lang button[aria-pressed="true"] { background: var(--color-primary); color: var(--color-on-primary); }
+.lang a { display: flex; align-items: center; justify-content: center; text-decoration: none; min-height: var(--size-touch); min-width: var(--size-touch); background: var(--color-surface); color: var(--color-ink); border: 2px solid var(--color-primary); font: 700 var(--text-body) var(--font-body); }
+.lang a:first-child { border-radius: var(--radius-field) 0 0 var(--radius-field); }
+.lang a:last-child { border-radius: 0 var(--radius-field) var(--radius-field) 0; border-left: 0; }
+.lang a[aria-current="page"] { background: var(--color-primary); color: var(--color-on-primary); }
 h1, h2 { font: 400 var(--text-tagline)/var(--leading-tight) var(--font-display); margin: 0 0 var(--space-4); }
 h2 { margin-top: var(--space-7); }
 .hero { text-align: center; padding-top: var(--space-5); }
 .hero h1, .hero .lead { text-align: left; }
 .orb { width: var(--size-orb); height: var(--size-orb); display: block; margin: 0 auto var(--space-5); }
 .lead { font-size: var(--text-large); color: var(--color-muted); margin: 0 0 var(--space-5); }
-.btn { display: flex; align-items: center; justify-content: center; min-height: var(--size-button); width: 100%; border: 0; border-radius: var(--radius-button); background: var(--color-primary); color: var(--color-on-primary); font: 700 var(--text-large) var(--font-body); text-decoration: none; cursor: pointer; }
+.btn { display: flex; align-items: center; justify-content: center; min-height: var(--size-button); width: 100%; border: 0; border-radius: var(--radius-button); background: var(--color-primary); color: var(--color-on-primary); font: 700 var(--text-large) var(--font-body); text-decoration: none; }
 .btn:disabled { opacity: .75; cursor: not-allowed; }
 .motto { font: 400 var(--text-large) var(--font-display); color: var(--color-muted); margin: var(--space-5) 0 0; }
 .values, .steps, .audience { padding: 0; margin: 0; }

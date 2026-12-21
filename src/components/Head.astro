@@ -1,0 +1,19 @@
+---
+import "../tokens.css";
+import "../landing.css";
+import youngSerif from "../assets/fonts/young-serif-latin.woff2?url";
+import figtree from "../assets/fonts/figtree-latin.woff2?url";
+import { SITE, PATHS } from "../strings.js";
+const { title, description, canonical, alternates = false, noindex = false } = Astro.props;
+---
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+{description && <meta name="description" content={description}>}
+{noindex && <meta name="robots" content="noindex">}
+{canonical && <link rel="canonical" href={SITE + canonical}>}
+{alternates && <link rel="alternate" hreflang="es" href={SITE + PATHS.es}>}
+{alternates && <link rel="alternate" hreflang="en" href={SITE + PATHS.en}>}
+{alternates && <link rel="alternate" hreflang="x-default" href={SITE + PATHS.es}>}
+<link rel="preload" href={youngSerif} as="font" type="font/woff2" crossorigin>
+<link rel="preload" href={figtree} as="font" type="font/woff2" crossorigin>
