@@ -1,0 +1,99 @@
+---
+import Head from "./Head.astro";
+import { strings, PATHS } from "../strings.js";
+import { legalLine } from "../legal.js";
+const { lang } = Astro.props;
+const t = strings[lang];
+const legal = legalLine(import.meta.env, lang);
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <Head title={t.title} description={t.description} canonical={PATHS[lang]} alternates />
+</head>
+<body>
+  <a class="skip" href="#contenido">{t.skip}</a>
+  <header class="top">
+    <a class="brand" href={PATHS[lang]} aria-label="Sibela">
+      <svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="9" fill="var(--mark-bg)"/><circle cx="14" cy="14" r="8" fill="none" stroke="var(--mark-ring)" stroke-opacity=".2" stroke-width="3"/><circle cx="14" cy="14" r="6.5" fill="none" stroke="var(--mark-ring)" stroke-width="2"/></svg>
+      <span>Sibela</span>
+    </a>
+    <nav class="lang" aria-label={t.langLabel}>
+      <a href={PATHS.es} hreflang="es" lang="es" aria-current={lang === "es" ? "page" : undefined}>ES</a>
+      <a href={PATHS.en} hreflang="en" lang="en" aria-current={lang === "en" ? "page" : undefined}>EN</a>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <section class="hero">
+      <svg class="orb" viewBox="0 0 156 156" aria-hidden="true">
+        <circle cx="78" cy="78" r="78" fill="var(--orb-idle-halo-3)"/>
+        <circle cx="78" cy="78" r="62" fill="var(--orb-idle-halo-2)"/>
+        <circle cx="78" cy="78" r="48" fill="var(--orb-idle-halo-1)"/>
+        <circle cx="78" cy="78" r="38" fill="var(--orb-idle-core)"/>
+        <g fill="var(--orb-idle-bar)"><circle cx="62" cy="78" r="3"/><circle cx="70" cy="78" r="3"/><circle cx="78" cy="78" r="3"/><circle cx="86" cy="78" r="3"/><circle cx="94" cy="78" r="3"/></g>
+      </svg>
+      <h1>{t.h1}</h1>
+      <p class="lead">{t.lead}</p>
+      <a class="btn" href="#contacto">{t.cta}</a>
+      <p class="motto">{t.motto}</p>
+    </section>
+
+    <section aria-labelledby="valor">
+      <h2 id="valor">{t.valueTitle}</h2>
+      <ul class="values">
+        <li><strong>{t.v1h}</strong> <span>{t.v1}</span></li>
+        <li><strong>{t.v2h}</strong> <span>{t.v2}</span></li>
+        <li><strong>{t.v3h}</strong> <span>{t.v3}</span></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="como">
+      <h2 id="como">{t.howTitle}</h2>
+      <ol class="steps">
+        <li>{t.s1}</li>
+        <li>{t.s2}</li>
+        <li>{t.s3}</li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="para-quien">
+      <h2 id="para-quien">{t.forTitle}</h2>
+      <p>{t.forLead}</p>
+      <ul class="audience">
+        <li>{t.a1}</li>
+        <li>{t.a2}</li>
+        <li>{t.a3}</li>
+      </ul>
+      <p>{t.forOther}</p>
+    </section>
+
+    <section id="contacto" aria-labelledby="contacto-h">
+      <h2 id="contacto-h">{t.formTitle}</h2>
+      <!-- El envío se conecta en #248. Sin action ni script de envío. -->
+      <form class="form" novalidate>
+        <label><span>{t.fName}</span><input name="name" autocomplete="name" required></label>
+        <label><span>{t.fEmail}</span><input name="email" type="email" autocomplete="email" required></label>
+        <label><span>{t.fOrg}</span><input name="org" autocomplete="organization"></label>
+        <label><span>{t.fType}</span>
+          <select name="type">
+            <option value="museo">{t.t1}</option>
+            <option value="ayuntamiento">{t.t2}</option>
+            <option value="iglesia">{t.t3}</option>
+            <option value="otro">{t.t4}</option>
+          </select>
+        </label>
+        <label><span>{t.fMsg}</span><textarea name="message" rows="4"></textarea></label>
+        <p class="note">{t.consent}</p>
+        <button class="btn" type="submit" disabled>{t.send}</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p class="motto">{t.motto}</p>
+    <p class="note">© 2026 Sibela</p>
+    <p class="note legal">{legal}</p>
+  </footer>
+</body>
+</html>

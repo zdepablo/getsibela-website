@@ -17,7 +17,7 @@ function build(extraEnv) {
   // Empty (not deleted): process env wins over any local .env that Astro would also read.
   for (const k of Object.keys(VARS)) if (!(k in extraEnv)) env[k] = "";
   execFileSync(process.execPath, ["node_modules/astro/astro.js", "build", "--outDir", out], { env, stdio: "pipe" });
-  const html = readFileSync(join(out, "index.html"), "utf8");
+  const html = readFileSync(join(out, "index.html"), "utf8") + readFileSync(join(out, "en", "index.html"), "utf8");
   rmSync(out, { recursive: true, force: true });
   return html;
 }
@@ -29,7 +29,7 @@ test("with all variables, values appear in ES and EN and no placeholder is left"
   broken(html);
   for (const v of Object.values(VARS)) {
     assert.ok(html.includes(v), `missing value: ${v}`);
-    assert.equal(html.split(v).length - 1, 2, `${v} should appear in ES text and in data-en`);
+    assert.equal(html.split(v).length - 1, 2, `${v} should appear once in the ES page and once in the EN page`);
   }
   assert.doesNotMatch(html, /\[(pendiente|pending):/);
 });

@@ -1,6 +1,6 @@
 # getsibela-website
 
-Landing de captación de Sibela (#249). Astro estático (`dist/`); textos ES/EN con selector (`src/i18n.js`, el español vive en `src/pages/index.astro`).
+Landing de captación de Sibela (#249). Astro estático (`dist/`); textos ES/EN con selector ; ES y EN se generan en build (`src/strings.js`, `/` y `/en/`, sin JS). Incluye `404.html`, `robots.txt`, `sitemap.xml`, `canonical` y `hreflang`.
 
 ## Ver en local
 

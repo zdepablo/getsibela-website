@@ -1,0 +1,19 @@
+---
+import Head from "../components/Head.astro";
+import { strings, PATHS } from "../strings.js";
+const t = strings.es;
+---
+<!doctype html>
+<html lang="es">
+<head>
+  <Head title={t.notFoundTitle} noindex />
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <h1>{t.notFoundH1}</h1>
+      <a class="btn" href={PATHS.es}>{t.notFoundBack}</a>
+    </section>
+  </main>
+</body>
+</html>
