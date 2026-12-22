@@ -16,7 +16,7 @@ npm run build    # genera dist/
 
 ## Pendiente
 
-- Formulario sin conectar (botón desactivado): #248.
+- Formulario de captación (#248): se activa con las variables descritas en [`docs/captacion.md`](docs/captacion.md); sin ellas el botón queda desactivado.
 - Aviso de privacidad y razón social del pie: #232 (placeholder visible «pendiente de revisión del abogado»; no se redacta texto legal aquí).
 - Cabecera: provisional hasta tener el Doc de #247 (cabecera B).
 - Medición básica y Lighthouse móvil ≥ 90: siguiente tramo.
