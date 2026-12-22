@@ -1,0 +1,18 @@
+---
+// Decorative orb of one voice state. Colors come from the --orb-* tokens.
+const { state } = Astro.props; // "guide" | "user" | "idle"
+const c = (part) => `var(--orb-${state}-${part})`;
+const bars = [[60, 14], [68, 28], [76, 20], [84, 36], [92, 12]];
+---
+<svg class="orb" viewBox="0 0 156 156" aria-hidden="true">
+  <circle cx="78" cy="78" r="78" fill={c("halo-3")}/>
+  <circle cx="78" cy="78" r="62" fill={c("halo-2")}/>
+  <circle cx="78" cy="78" r="48" fill={c("halo-1")}/>
+  {state !== "idle" && <g fill="none" stroke={c("ring")} stroke-opacity=".6" stroke-width="1.5"><circle cx="78" cy="78" r="70"/><circle cx="78" cy="78" r="55"/></g>}
+  <circle cx="78" cy="78" r="38" fill={c("core")}/>
+  <g fill={c("bar")}>
+    {state === "idle"
+      ? [62, 70, 78, 86, 94].map((x) => <circle cx={x} cy="78" r="3"/>)
+      : bars.map(([x, h]) => <rect x={x} y={78 - h / 2} width="5" height={h} rx="2.5"/>)}
+  </g>
+</svg>
