@@ -22,10 +22,12 @@ test("framing is blocked by an enforced policy", () => {
   assert.equal(headers["content-security-policy"], "frame-ancestors 'none'");
 });
 
-test("the full CSP is Report-Only and allows the analytics beacon", () => {
+test("the full CSP is Report-Only and allows the analytics beacon and Turnstile", () => {
   const csp = headers["content-security-policy-report-only"];
   assert.match(csp, /default-src 'self'/);
   assert.match(csp, /script-src 'self' https:\/\/static\.cloudflareinsights\.com/);
   assert.match(csp, /connect-src 'self' https:\/\/cloudflareinsights\.com/);
+  assert.match(csp, /script-src [^;]*https:\/\/challenges\.cloudflare\.com/);
+  assert.match(csp, /frame-src https:\/\/challenges\.cloudflare\.com;/);
   assert.doesNotMatch(csp, /unsafe-|frame-ancestors/);
 });

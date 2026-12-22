@@ -1,10 +1,24 @@
 ---
 import Head from "./Head.astro";
 import { strings, PATHS } from "../strings.js";
-import { legalLine } from "../legal.js";
+import { legalLine, placeholder } from "../legal.js";
+import { LEAD_TYPES, MAX_LENGTH } from "../lead.js";
 const { lang } = Astro.props;
 const t = strings[lang];
 const legal = legalLine(import.meta.env, lang);
+const cta = (import.meta.env[`PUBLIC_CTA_${lang.toUpperCase()}`] ?? "").trim() || t.cta;
+const endpoint = (import.meta.env.PUBLIC_LEADS_ENDPOINT ?? "").trim();
+const sitekey = (import.meta.env.PUBLIC_ANTISPAM_SITEKEY ?? "").trim();
+// Without both variables the form stays visible but cannot be sent.
+const live = Boolean(endpoint && sitekey);
+// Set by Cloudflare Pages at build time; anything other than main is a test environment.
+const preview = process.env.CF_PAGES_BRANCH !== "main";
+// Read by public/lead-form.js; only present when the form is live.
+const formData = live && {
+  "data-endpoint": endpoint, "data-sitekey": sitekey, "data-sending": t.sending, "data-sent": t.sent,
+  "data-error": t.error, "data-invalid": t.invalid, "data-check": t.check, "data-loaderror": t.loadError,
+};
+const typeLabels = { museo: t.t1, ayuntamiento: t.t2, iglesia: t.t3, otro: t.t4 };
 ---
 <!doctype html>
 <html lang={lang}>
@@ -35,7 +49,7 @@ const legal = legalLine(import.meta.env, lang);
       </svg>
       <h1>{t.h1}</h1>
       <p class="lead">{t.lead}</p>
-      <a class="btn" href="#contacto">{t.cta}</a>
+      <a class="btn" href="#contacto">{cta}</a>
       <p class="motto">{t.motto}</p>
     </section>
 
@@ -69,23 +83,23 @@ const legal = legalLine(import.meta.env, lang);
     </section>
 
     <section id="contacto" aria-labelledby="contacto-h">
-      <h2 id="contacto-h">{t.formTitle}</h2>
-      <!-- El envío se conecta en #248. Sin action ni script de envío. -->
-      <form class="form" novalidate>
-        <label><span>{t.fName}</span><input name="name" autocomplete="name" required></label>
-        <label><span>{t.fEmail}</span><input name="email" type="email" autocomplete="email" required></label>
-        <label><span>{t.fOrg}</span><input name="org" autocomplete="organization"></label>
+      <h2 id="contacto-h">{cta}</h2>
+      {preview && <p class="preview">{t.previewNotice}</p>}
+      <form class="form" method="post" novalidate {...formData}>
+        <label><span>{t.fName}</span><input name="name" autocomplete="name" maxlength={MAX_LENGTH.name} required></label>
+        <label><span>{t.fEmail}</span><input name="email" type="email" autocomplete="email" maxlength={MAX_LENGTH.email} required></label>
+        <label><span>{t.fOrg}</span><input name="org" autocomplete="organization" maxlength={MAX_LENGTH.org}></label>
         <label><span>{t.fType}</span>
           <select name="type">
-            <option value="museo">{t.t1}</option>
-            <option value="ayuntamiento">{t.t2}</option>
-            <option value="iglesia">{t.t3}</option>
-            <option value="otro">{t.t4}</option>
+            {LEAD_TYPES.map((type) => <option value={type}>{typeLabels[type]}</option>)}
           </select>
         </label>
-        <label><span>{t.fMsg}</span><textarea name="message" rows="4"></textarea></label>
-        <p class="note">{t.consent}</p>
+        <label><span>{t.fMsg}</span><textarea name="message" rows="4" maxlength={MAX_LENGTH.message}></textarea></label>
+        <label class="check"><input name="news" type="checkbox"><span>{t.newsLabel}</span></label>
+        <p class="note">{placeholder(t.privacyInfo, lang)} <a href="#privacidad">{placeholder(t.privacyLink, lang)}</a></p>
+        {live && <div class="turnstile"></div>}
         <button class="btn" type="submit" disabled>{t.send}</button>
+        {live && <p class="status" role="status" aria-live="polite"></p>}
       </form>
     </section>
   </main>
@@ -93,7 +107,8 @@ const legal = legalLine(import.meta.env, lang);
   <footer class="foot">
     <p class="motto">{t.motto}</p>
     <p class="note">© 2026 Sibela</p>
-    <p class="note legal">{legal}</p>
+    <p class="note legal" id="privacidad">{legal}</p>
   </footer>
+  {live && <script is:inline src="/lead-form.js" defer></script>}
 </body>
 </html>

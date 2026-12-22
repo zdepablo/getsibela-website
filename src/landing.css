@@ -29,6 +29,12 @@ h2 { margin-top: var(--space-7); }
 .form { display: grid; gap: var(--space-4); }
 .form label { display: grid; gap: var(--space-2); font-weight: 700; }
 .form input, .form select, .form textarea { min-height: var(--size-touch); padding: var(--space-3); background: var(--color-surface); color: var(--color-ink); border: 2px solid var(--color-primary); border-radius: var(--radius-field); font: 400 var(--text-body) var(--font-body); }
+.form label.check { display: flex; align-items: flex-start; gap: var(--space-3); min-height: var(--size-touch); font-weight: 400; }
+.form .check input { width: 1.5rem; height: 1.5rem; min-height: 0; flex: none; margin: 0; accent-color: var(--color-primary); }
+.note a { color: inherit; }
+.preview { border: 2px dashed var(--color-primary); border-radius: var(--radius-field); padding: var(--space-3); font-weight: 700; }
+.status { margin: 0; font-weight: 700; }
+.status:empty { position: absolute; }
 .note { font-size: var(--text-note); color: var(--color-muted); margin: 0; }
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 4px; }
 .foot { padding-block: var(--space-7); }
