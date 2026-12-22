@@ -2,7 +2,9 @@ name: Landing build and checks
 
 on:
   pull_request:
-    branches: [dev]
+    branches: [dev, main]
+  push:
+    branches: [dev, main]
   workflow_dispatch:
     inputs:
       note:
