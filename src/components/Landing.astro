@@ -1,5 +1,6 @@
 ---
 import Head from "./Head.astro";
+import Orb from "./Orb.astro";
 import { strings, PATHS } from "../strings.js";
 import { legalLine, placeholder } from "../legal.js";
 import { LEAD_TYPES, MAX_LENGTH } from "../lead.js";
@@ -32,38 +33,47 @@ const typeLabels = { museo: t.t1, ayuntamiento: t.t2, iglesia: t.t3, otro: t.t4 
       <svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="9" fill="var(--mark-bg)"/><circle cx="14" cy="14" r="8" fill="none" stroke="var(--mark-ring)" stroke-opacity=".2" stroke-width="3"/><circle cx="14" cy="14" r="6.5" fill="none" stroke="var(--mark-ring)" stroke-width="2"/></svg>
       <span>Sibela</span>
     </a>
+    <div class="top-nav">
+    <nav class="sections" aria-label={t.navLabel}>
+      <a href="#como">{t.howTitle}</a>
+      <a href="#para-quien">{t.forTitle}</a>
+    </nav>
     <nav class="lang" aria-label={t.langLabel}>
       <a href={PATHS.es} hreflang="es" lang="es" aria-current={lang === "es" ? "page" : undefined}>ES</a>
       <a href={PATHS.en} hreflang="en" lang="en" aria-current={lang === "en" ? "page" : undefined}>EN</a>
     </nav>
+    </div>
   </header>
 
   <main id="contenido">
-    <section class="hero">
-      <svg class="orb" viewBox="0 0 156 156" aria-hidden="true">
-        <circle cx="78" cy="78" r="78" fill="var(--orb-idle-halo-3)"/>
-        <circle cx="78" cy="78" r="62" fill="var(--orb-idle-halo-2)"/>
-        <circle cx="78" cy="78" r="48" fill="var(--orb-idle-halo-1)"/>
-        <circle cx="78" cy="78" r="38" fill="var(--orb-idle-core)"/>
-        <g fill="var(--orb-idle-bar)"><circle cx="62" cy="78" r="3"/><circle cx="70" cy="78" r="3"/><circle cx="78" cy="78" r="3"/><circle cx="86" cy="78" r="3"/><circle cx="94" cy="78" r="3"/></g>
-      </svg>
-      <h1>{t.h1}</h1>
-      <p class="lead">{t.lead}</p>
-      <a class="btn" href="#contacto">{cta}</a>
-      <p class="motto">{t.motto}</p>
+    <section class="hero hero-split">
+      <div>
+        <h1>{t.h1}</h1>
+        <p class="lead">{t.lead}</p>
+        <a class="btn" href="#contacto">{cta}</a>
+        <p class="motto">{t.motto}</p>
+      </div>
+      {/* Placeholder until the video exists: no controls, desktop only. */}
+      <div class="video">
+        <div class="video-frame">
+          <svg class="video-icon" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="40" fill="var(--video-disc)"/><path d="M34 29.5 52 40 34 50.5Z" fill="var(--video-line)"/></svg>
+          <p class="video-title">{t.videoTitle}</p>
+          <p class="note">{t.videoSoon}</p>
+        </div>
+      </div>
     </section>
 
     <section aria-labelledby="valor">
       <h2 id="valor">{t.valueTitle}</h2>
       <ul class="values">
-        <li><strong>{t.v1h}</strong> <span>{t.v1}</span></li>
-        <li><strong>{t.v2h}</strong> <span>{t.v2}</span></li>
-        <li><strong>{t.v3h}</strong> <span>{t.v3}</span></li>
+        <li><Orb state="guide" /><strong>{t.v1h}</strong> <span>{t.v1}</span></li>
+        <li><Orb state="user" /><strong>{t.v2h}</strong> <span>{t.v2}</span></li>
+        <li><Orb state="idle" /><strong>{t.v3h}</strong> <span>{t.v3}</span></li>
       </ul>
     </section>
 
-    <section aria-labelledby="como">
-      <h2 id="como">{t.howTitle}</h2>
+    <section id="como" class="split band" aria-labelledby="como-h">
+      <h2 id="como-h">{t.howTitle}</h2>
       <ol class="steps">
         <li>{t.s1}</li>
         <li>{t.s2}</li>
@@ -71,20 +81,27 @@ const typeLabels = { museo: t.t1, ayuntamiento: t.t2, iglesia: t.t3, otro: t.t4 
       </ol>
     </section>
 
-    <section aria-labelledby="para-quien">
-      <h2 id="para-quien">{t.forTitle}</h2>
-      <p>{t.forLead}</p>
-      <ul class="audience">
-        <li>{t.a1}</li>
-        <li>{t.a2}</li>
-        <li>{t.a3}</li>
-      </ul>
-      <p>{t.forOther}</p>
+    <section id="para-quien" class="split" aria-labelledby="para-quien-h">
+      <div>
+        <h2 id="para-quien-h">{t.forTitle}</h2>
+        <p class="intro">{t.forLead}</p>
+      </div>
+      <div>
+        <ul class="audience">
+          <li>{t.a1}</li>
+          <li>{t.a2}</li>
+          <li>{t.a3}</li>
+        </ul>
+        <p class="intro">{t.forOther}</p>
+      </div>
     </section>
 
-    <section id="contacto" aria-labelledby="contacto-h">
-      <h2 id="contacto-h">{cta}</h2>
-      {preview && <p class="preview">{t.previewNotice}</p>}
+    <section id="contacto" class="split band" aria-labelledby="contacto-h">
+      <div>
+        <h2 id="contacto-h">{cta}</h2>
+        <p class="motto">{t.motto}</p>
+        {preview && <p class="preview">{t.previewNotice}</p>}
+      </div>
       <form class="form" method="post" novalidate {...formData}>
         <label><span>{t.fName}</span><input name="name" autocomplete="name" maxlength={MAX_LENGTH.name} required></label>
         <label><span>{t.fEmail}</span><input name="email" type="email" autocomplete="email" maxlength={MAX_LENGTH.email} required></label>

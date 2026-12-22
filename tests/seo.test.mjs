@@ -19,9 +19,9 @@ test("/ and /es/ are Spanish, /en/ is English, rendered without JS", () => {
   assert.equal(read("index.html"), es);
   const en = read("en/index.html");
   assert.match(es, /<html lang="es"/);
-  assert.match(es, /Cada rincón, listo para contarte su historia/);
+  assert.match(es, /<h1>Cada rincón, listo para contarte su\shistoria<\/h1>/);
   assert.match(en, /<html lang="en"/);
-  assert.match(en, /Every corner, ready to tell its story/);
+  assert.match(en, /<h1>Every corner, ready to tell its\sstory<\/h1>/);
   assert.doesNotMatch(en, /Solicita una demo/);
   for (const html of [es, en]) assert.doesNotMatch(html, /<script|navigator\.language/);
 });
@@ -53,4 +53,19 @@ test("robots.txt and sitemap.xml point at the production host", () => {
   const sitemap = read("sitemap.xml");
   assert.match(sitemap, /<loc>https:\/\/getsibela\.com\/es\/<\/loc>/);
   assert.match(sitemap, /<loc>https:\/\/getsibela\.com\/en\/<\/loc>/);
+});
+
+test("the video is a non-playable placeholder with no link to it, in ES and EN", () => {
+  for (const [lang, title, soon] of [["es", "Vídeo de uso", "Próximamente"], ["en", "App walkthrough", "Coming soon"]]) {
+    const html = read(`${lang}/index.html`);
+    assert.ok(html.includes(title) && html.includes(soon));
+    assert.doesNotMatch(html, /<video|<iframe|Ver cómo se usa|See how/);
+  }
+});
+
+test("every in-page link has a target", () => {
+  for (const lang of ["es", "en"]) {
+    const html = read(`${lang}/index.html`);
+    for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(html.includes(`id="${id}"`), `${lang}: #${id}`);
+  }
 });
