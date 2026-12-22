@@ -21,3 +21,7 @@ npm run build    # genera dist/
 - Cabecera: provisional hasta tener el Doc de #247 (cabecera B).
 - Medición básica y Lighthouse móvil ≥ 90: siguiente tramo.
 - No hay tests ni CI propios todavía.
+
+## Cabeceras de seguridad
+
+`public/_headers` (lo aplica Cloudflare Pages): HSTS sin `preload`, bloqueo de iframes (obligatorio) y CSP en `Report-Only` (#296). Un script, iframe o recurso externo nuevo (p. ej. Turnstile, #248) hay que añadirlo a la CSP. Para verlas en local: `npm run build && npx wrangler pages dev dist` (`npm run preview` no aplica `_headers`).
