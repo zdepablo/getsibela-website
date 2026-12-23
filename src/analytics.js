@@ -7,7 +7,7 @@ export function beaconToken(env) {
 }
 
 // Privacy-policy fragments for the analytics (Legal, #279). Returned only with the flag on, so the
-// future /privacidad page (#90) can include them without showing them when analytics is off.
+// /privacidad pages (#90) include them without showing them when analytics is off.
 // The contact email comes from the legal variables, never as a visible {{...}}.
 import { legalValue } from "./legal.js";
 

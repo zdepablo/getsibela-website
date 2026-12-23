@@ -1,0 +1,14 @@
+---
+import { strings } from "../strings.js";
+import { LEGAL_PATHS, LEGAL_ANCHORS } from "../legal.js";
+const { lang } = Astro.props;
+const t = strings[lang];
+---
+<footer class="foot">
+  <p class="motto">{t.motto}</p>
+  <p class="note">© 2026 Sibela</p>
+  <p class="note legal-links">
+    <a href={LEGAL_PATHS[lang]}>{t.privacyFooter}</a>
+    <a href={`${LEGAL_PATHS[lang]}#${LEGAL_ANCHORS[lang]}`}>{t.legalFooter}</a>
+  </p>
+</footer>

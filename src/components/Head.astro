@@ -3,10 +3,10 @@ import "../tokens.css";
 import "../landing.css";
 import youngSerif from "../assets/fonts/young-serif-latin.woff2?url";
 import figtree from "../assets/fonts/figtree-latin.woff2?url";
-import { SITE, PATHS } from "../strings.js";
+import { SITE } from "../strings.js";
 import { beaconToken } from "../analytics.js";
 const beacon = beaconToken(import.meta.env);
-const { title, description, canonical, alternates = false, noindex = false } = Astro.props;
+const { title, description, canonical, alternates, noindex = false } = Astro.props;
 ---
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,9 +14,9 @@ const { title, description, canonical, alternates = false, noindex = false } = A
 {description && <meta name="description" content={description}>}
 {noindex && <meta name="robots" content="noindex">}
 {canonical && <link rel="canonical" href={SITE + canonical}>}
-{alternates && <link rel="alternate" hreflang="es" href={SITE + PATHS.es}>}
-{alternates && <link rel="alternate" hreflang="en" href={SITE + PATHS.en}>}
-{alternates && <link rel="alternate" hreflang="x-default" href={SITE + PATHS.es}>}
+{alternates && <link rel="alternate" hreflang="es" href={SITE + alternates.es}>}
+{alternates && <link rel="alternate" hreflang="en" href={SITE + alternates.en}>}
+{alternates && <link rel="alternate" hreflang="x-default" href={SITE + alternates.es}>}
 <link rel="preload" href={youngSerif} as="font" type="font/woff2" crossorigin>
 <link rel="preload" href={figtree} as="font" type="font/woff2" crossorigin>
 {beacon && <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: beacon })}></script>}

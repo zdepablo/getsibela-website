@@ -1,0 +1,20 @@
+---
+// Brand and language selector. `paths` is this page in each language; the default slot holds extra navigation.
+import { PATHS, strings } from "../strings.js";
+const { lang, paths = PATHS } = Astro.props;
+const t = strings[lang];
+---
+<a class="skip" href="#contenido">{t.skip}</a>
+<header class="top">
+  <a class="brand" href={PATHS[lang]} aria-label="Sibela">
+    <svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="9" fill="var(--mark-bg)"/><circle cx="14" cy="14" r="8" fill="none" stroke="var(--mark-ring)" stroke-opacity=".2" stroke-width="3"/><circle cx="14" cy="14" r="6.5" fill="none" stroke="var(--mark-ring)" stroke-width="2"/></svg>
+    <span>Sibela</span>
+  </a>
+  <div class="top-nav">
+  <slot />
+  <nav class="lang" aria-label={t.langLabel}>
+    <a href={paths.es} hreflang="es" lang="es" aria-current={lang === "es" ? "page" : undefined}>ES</a>
+    <a href={paths.en} hreflang="en" lang="en" aria-current={lang === "en" ? "page" : undefined}>EN</a>
+  </nav>
+  </div>
+</header>

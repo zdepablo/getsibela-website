@@ -17,7 +17,7 @@ npm run build    # genera dist/
 ## Pendiente
 
 - Formulario de captación (#248): se activa con las variables descritas en [`docs/captacion.md`](docs/captacion.md); sin ellas el botón queda desactivado.
-- Aviso de privacidad y razón social del pie: #232 (placeholder visible «pendiente de revisión del abogado»; no se redacta texto legal aquí).
+- Privacidad y aviso legal en `/privacidad/` y `/en/privacy/` (HerIA#325): texto fijado por Legal, no se redacta aquí. Los datos del responsable vienen de `PUBLIC_CONTROLLER_*` y `PUBLIC_CONTACT_EMAIL`; el build de producción (`main`) falla si falta alguna. Al publicar, revisar `LEGAL_DATE` en `src/legal.js`.
 - Cabecera: provisional hasta tener el Doc de #247 (cabecera B).
 - Medición básica y Lighthouse móvil ≥ 90: siguiente tramo.
 - No hay tests ni CI propios todavía.
