@@ -1,0 +1,6 @@
+---
+// List item whose opening words, up to the first `mark`, are emphasised.
+const { text, mark } = Astro.props;
+const end = text.indexOf(mark) + 1;
+---
+<li><strong>{text.slice(0, end)}</strong>{text.slice(end)}</li>

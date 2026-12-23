@@ -1,0 +1,57 @@
+---
+// Text fixed by Legal (HerIA#325). Do not reword it without Legal.
+import LegalPage from "../../components/LegalPage.astro";
+import LeadItem from "../../components/LeadItem.astro";
+import { legalValue, LEGAL_ANCHORS, LEGAL_DATE } from "../../legal.js";
+import { analyticsNotice } from "../../analytics.js";
+const env = import.meta.env;
+const v = (name) => legalValue(env, name, "en");
+const name = v("PUBLIC_CONTROLLER_NAME");
+const mail = v("PUBLIC_CONTACT_EMAIL");
+const a = analyticsNotice(env, "en");
+---
+<LegalPage lang="en" title="Privacy policy">
+  <p><strong>Who is the controller.</strong> {name} (Sibela). Contact: {mail}. Further details are in the <a href={`#${LEGAL_ANCHORS.en}`}>legal notice</a>. We have not appointed a data protection officer, as it is not required in our case.</p>
+
+  <h2>What data we process and why</h2>
+  <ul>
+    <li><strong>To reply to your request.</strong> Name, email, organization, type of site and, if you write one, your message. We also store the date you sent it. Legal basis: taking steps at your request before a possible contract (Art. 6(1)(b) GDPR). Without the required data we cannot reply.</li>
+    <li><strong>To send you Sibela news,</strong> only if you tick the box. Your email and proof of your consent: date, language, website and the text you agreed to. Legal basis: your consent (Art. 6(1)(a) GDPR and Art. 21 of the Spanish Information Society Services Act, LSSI). You can withdraw it at any time by writing to {mail}. This does not affect your request.</li>
+    <li><strong>To protect the form against automated submissions,</strong> using Cloudflare Turnstile. It processes your IP address and technical data about your browser and device. We do not store your IP address with your request. Legal basis: our legitimate interest in keeping the site secure (Art. 6(1)(f) GDPR).</li>
+    <li><strong>To show you the site and protect it.</strong> Cloudflare, which hosts the site, processes your IP address and the connection data needed. Legal basis: our legitimate interest in running the site securely (Art. 6(1)(f) GDPR).</li>
+    {a && <LeadItem text={a.purpose} mark="," />}
+  </ul>
+  <p>We do not make automated decisions that significantly affect you, and we do not build profiles.</p>
+
+  <h2>How long we keep it</h2>
+  <ul>
+    <li><strong>Your request:</strong> 12 months from when you send it. It is then deleted automatically. If we begin a business relationship, we will keep the data we need for as long as it lasts and for the legal retention periods.</li>
+    <li><strong>Your email for news:</strong> until you unsubscribe.</li>
+    {a && <LeadItem text={a.retention} mark=":" />}
+  </ul>
+
+  <h2>Who we share it with</h2>
+  <p>We do not sell your data or disclose it to third parties unless the law requires it. We use these providers:</p>
+  <ul>
+    <li><strong>Cloudflare, Inc.:</strong> website hosting, storage of requests, email forwarding and form protection{a && `, as well as ${a.sharing}`}. It processes the data on our behalf. It also uses some Turnstile technical signals for its own purposes, to improve its bot detection (<a href="https://www.cloudflare.com/turnstile-privacy-policy/">Turnstile notice</a>).</li>
+    <li><strong>Google:</strong> the email service we use to receive your messages and reply to you.</li>
+  </ul>
+  <p><strong>Transfers outside the European Economic Area.</strong> Cloudflare and Google may process data in the United States. These transfers rely on the EU-U.S. Data Privacy Framework, where the provider is certified, or on the European Commission's standard contractual clauses.</p>
+
+  <h2>Your rights</h2>
+  <p>You can request access to your data, its rectification, erasure, restriction or portability, object to its use and withdraw your consent. Write to {mail}. If you think we have not handled your request properly, you can complain to the <a href="https://www.aepd.es">Spanish Data Protection Agency</a>.</p>
+
+  <h2>Cookies and storage</h2>
+  <p>This site does not use analytics or advertising cookies. The form uses Cloudflare Turnstile to prevent automated submissions. Turnstile may store a piece of technical data in your browser for security purposes. We do not use it for advertising or analytics.</p>
+  {a && <p>{a.cookies}</p>}
+  <p><em>Last updated: {LEGAL_DATE.en}.</em></p>
+
+  <h2 id={LEGAL_ANCHORS.en}>Legal notice</h2>
+  <p>
+    <strong>Owner of this website:</strong> {name}<br>
+    <strong>Tax ID:</strong> {v("PUBLIC_CONTROLLER_NIF")}<br>
+    <strong>Address:</strong> {v("PUBLIC_CONTROLLER_ADDRESS")}<br>
+    <strong>Contact:</strong> {mail}
+  </p>
+  <p>This website presents Sibela, a conversational audio guide, and lets you request a demo. The texts, images, brand and design belong to the owner or are used with permission. They may not be reproduced without authorization, except where the law allows it.</p>
+</LegalPage>

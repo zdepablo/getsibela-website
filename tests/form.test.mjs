@@ -3,6 +3,10 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
 import { build } from "./build.mjs";
+import { LEGAL_VARS } from "../src/legal.js";
+
+// Production builds require them (src/legal.js).
+const LEGAL = Object.fromEntries(Object.keys(LEGAL_VARS).map((name) => [name, "x"]));
 
 const buildEs = (env) =>
   build({ PUBLIC_LEADS_ENDPOINT: "", PUBLIC_ANTISPAM_SITEKEY: "", PUBLIC_CTA_ES: "", PUBLIC_CTA_EN: "", CF_PAGES_BRANCH: "", ...env }, ["es/index.html"]);
@@ -19,7 +23,7 @@ test("without both variables the button stays disabled and no script is added", 
 });
 
 test("with both variables the form is wired; news is unchecked; main has no test notice", () => {
-  const html = buildEs({ ...ON, CF_PAGES_BRANCH: "main", PUBLIC_CTA_ES: "Hablemos" });
+  const html = buildEs({ ...ON, CF_PAGES_BRANCH: "main", ...LEGAL, PUBLIC_CTA_ES: "Hablemos" });
   assert.match(html, /data-endpoint="\/api\/leads"/);
   assert.match(html, /data-sitekey="sitekey-test"/);
   assert.match(html, /<script src="\/lead-form\.js" defer><\/script>/);

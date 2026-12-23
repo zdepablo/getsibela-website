@@ -33,4 +33,4 @@ Turning it on in production needs Legal's confirmation of the required notice an
 
 ## Privacy text (Legal, 23 Dec)
 
-`analyticsNotice(env, lang)` in `src/analytics.js` returns the four fragments (purpose, retention, sharing, cookies) in ES/EN, or `null` with the flag off. The `/privacidad` page (#90) must render them through it. The page does not exist yet: **do not turn the flag on in production until `/privacidad` is published with this text.**
+`analyticsNotice(env, lang)` in `src/analytics.js` returns the four fragments (purpose, retention, sharing, cookies) in ES/EN, or `null` with the flag off. The `/privacidad/` and `/en/privacy/` pages (#90) render them through it. **Do not turn the flag on in production until those pages are published there.**

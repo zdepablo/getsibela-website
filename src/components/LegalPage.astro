@@ -1,0 +1,27 @@
+---
+// Frame for the privacy policy and legal notice; the text of each language lives in its page.
+import Head from "./Head.astro";
+import Header from "./Header.astro";
+import Footer from "./Footer.astro";
+import { strings } from "../strings.js";
+import { LEGAL_PATHS, isPreview } from "../legal.js";
+const { lang, title } = Astro.props;
+const t = strings[lang];
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <Head title={`${title} · Sibela`} canonical={LEGAL_PATHS[lang]} alternates={LEGAL_PATHS} />
+</head>
+<body>
+  <Header lang={lang} paths={LEGAL_PATHS} />
+  <main id="contenido">
+    <article class="prose">
+      <h1>{title}</h1>
+      {isPreview() && <p class="preview">{t.previewNotice}</p>}
+      <slot />
+    </article>
+  </main>
+  <Footer lang={lang} />
+</body>
+</html>

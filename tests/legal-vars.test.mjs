@@ -1,47 +1,81 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { build } from "./build.mjs";
+import { buildPages } from "./build.mjs";
 
 const VARS = {
   PUBLIC_CONTROLLER_NAME: "Responsable de Prueba SL",
   PUBLIC_CONTROLLER_NIF: "B00000000",
   PUBLIC_CONTROLLER_ADDRESS: "Calle de Prueba 1",
   PUBLIC_CONTACT_EMAIL: "privacidad@example.test",
-  PUBLIC_RETENTION: "12 meses de prueba",
 };
+const LANDING = ["es/index.html", "en/index.html"];
+const LEGAL = ["privacidad/index.html", "en/privacy/index.html"];
+const ALL = [...LANDING, ...LEGAL];
 
-function buildBoth(extraEnv) {
+// One Astro build per distinct environment: every test reads its pages from it.
+const builds = new Map();
+function buildWith(extraEnv, pages = ALL) {
   // Empty (not deleted): process env wins over any local .env that Astro would also read.
-  const env = { ...Object.fromEntries(Object.keys(VARS).map((k) => [k, ""])), ...extraEnv };
-  return build(env, ["index.html", "en/index.html"]);
+  const env = { ...Object.fromEntries(Object.keys(VARS).map((k) => [k, ""])), CF_PAGES_BRANCH: "", PUBLIC_ANALYTICS_ENABLED: "", ...extraEnv };
+  const key = JSON.stringify(env);
+  if (!builds.has(key)) builds.set(key, buildPages(env, ALL));
+  return pages.map((page) => builds.get(key)[ALL.indexOf(page)]).join("");
 }
 
-const broken = (html) => assert.doesNotMatch(html, /\{\{|undefined|\[object/);
+const clean = (html) => assert.doesNotMatch(html, /\{\{|⟦|undefined|\[object/);
 
-test("with all variables, values appear in ES and EN and no placeholder is left", () => {
-  const html = buildBoth(VARS);
-  broken(html);
-  for (const v of Object.values(VARS)) {
-    assert.ok(html.includes(v), `missing value: ${v}`);
-    assert.equal(html.split(v).length - 1, 2, `${v} should appear once in the ES page and once in the EN page`);
-  }
-  // The privacy notice of the form stays a placeholder until Legal provides it (#248).
-  for (const footer of html.match(/<footer[\s\S]*?<\/footer>/g)) assert.doesNotMatch(footer, /\[(pendiente|pending):/);
+test("with all variables, every value is shown and no placeholder is left", () => {
+  const html = buildWith(VARS);
+  clean(html);
+  for (const v of Object.values(VARS)) assert.ok(html.includes(v), `missing value: ${v}`);
+  assert.doesNotMatch(html, /\[(pendiente|pending):/);
 });
 
 test("without variables, marked placeholders are shown and nothing is broken", () => {
-  const html = buildBoth({});
-  broken(html);
-  for (const m of ["[pendiente: responsable]", "[pendiente: correo de contacto]", "[pendiente: plazo de conservación]", "[pending: data controller]"]) {
+  const html = buildWith({});
+  clean(html);
+  for (const m of ["[pendiente: responsable]", "[pendiente: correo de contacto]", "[pending: data controller]"]) {
     assert.ok(html.includes(m), `missing placeholder: ${m}`);
   }
 });
 
-test("one missing variable only placeholders that one", () => {
-  const { PUBLIC_RETENTION, ...rest } = VARS;
-  const html = buildBoth(rest);
-  broken(html);
-  assert.ok(html.includes(VARS.PUBLIC_CONTACT_EMAIL));
-  assert.ok(html.includes("[pendiente: plazo de conservación]"));
-  assert.ok(!html.includes("[pendiente: responsable]"));
+test("NIF and address appear only in the legal notice pages", () => {
+  const landing = buildWith(VARS, LANDING);
+  assert.ok(!landing.includes(VARS.PUBLIC_CONTROLLER_NIF) && !landing.includes(VARS.PUBLIC_CONTROLLER_ADDRESS));
+});
+
+test("the form and the footer link to the privacy page and the legal notice", () => {
+  for (const [page, path, anchor] of [[LANDING[0], "/privacidad/", "aviso-legal"], [LANDING[1], "/en/privacy/", "legal-notice"]]) {
+    const html = buildWith(VARS, [page]);
+    assert.equal(html.split(`href="${path}"`).length - 1, 2);
+    assert.ok(html.includes(`href="${path}#${anchor}"`));
+  }
+});
+
+test("both legal pages cover Turnstile, the legal notice and their own canonical", () => {
+  for (const [page, path, other, anchor] of [
+    [LEGAL[0], "/privacidad/", "/en/privacy/", "aviso-legal"],
+    [LEGAL[1], "/en/privacy/", "/privacidad/", "legal-notice"],
+  ]) {
+    const html = buildWith(VARS, [page]);
+    assert.match(html, /Cloudflare Turnstile/);
+    assert.ok(html.includes(`id="${anchor}"`));
+    assert.ok(html.includes(`<link rel="canonical" href="https://getsibela.com${path}">`));
+    assert.ok(html.includes(`href="${other}"`), "language selector");
+  }
+});
+
+test("the analytics text appears only with the flag on", () => {
+  const texts = [/Cloudflare Web Analytics/, /durante 7 días y, después/, /, además de medición de visitas\./, /for 7 days and, after that/, /, as well as visit measurement\./];
+  const off = buildWith(VARS, LEGAL);
+  for (const t of texts) assert.doesNotMatch(off, t);
+  assert.doesNotMatch(buildWith({ ...VARS, PUBLIC_ANALYTICS_ENABLED: "false" }, LEGAL), /Web Analytics/);
+  const on = buildWith({ ...VARS, PUBLIC_ANALYTICS_ENABLED: "true" }, LEGAL);
+  for (const t of texts) assert.match(on, t);
+  clean(on);
+});
+
+test("production builds fail when a variable is missing", () => {
+  assert.throws(() => buildWith({ ...VARS, PUBLIC_CONTROLLER_NIF: "", CF_PAGES_BRANCH: "main" }, LEGAL));
+  clean(buildWith({ ...VARS, CF_PAGES_BRANCH: "main" }, LEGAL));
 });
