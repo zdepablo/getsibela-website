@@ -4,6 +4,8 @@ import "../landing.css";
 import youngSerif from "../assets/fonts/young-serif-latin.woff2?url";
 import figtree from "../assets/fonts/figtree-latin.woff2?url";
 import { SITE, PATHS } from "../strings.js";
+import { beaconToken } from "../analytics.js";
+const beacon = beaconToken(import.meta.env);
 const { title, description, canonical, alternates = false, noindex = false } = Astro.props;
 ---
 <meta charset="utf-8">
@@ -17,3 +19,4 @@ const { title, description, canonical, alternates = false, noindex = false } = A
 {alternates && <link rel="alternate" hreflang="x-default" href={SITE + PATHS.es}>}
 <link rel="preload" href={youngSerif} as="font" type="font/woff2" crossorigin>
 <link rel="preload" href={figtree} as="font" type="font/woff2" crossorigin>
+{beacon && <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: beacon })}></script>}
