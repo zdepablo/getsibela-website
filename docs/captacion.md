@@ -21,7 +21,9 @@ Si falta una variable de la función, responde 503. Tras cambiar variables o bin
 
 **Producción:** `PUBLIC_LEADS_ENDPOINT` y la sitekey son el interruptor. No se ponen hasta tener responsable, texto de privacidad y el «sí» de zdepablo.
 
-Variables de build opcionales: `PUBLIC_CTA_ES`, `PUBLIC_CTA_EN` y las del responsable (`.env.example`).
+Variables de build opcionales: `PUBLIC_CTA_ES` y `PUBLIC_CTA_EN`.
+
+Las del responsable (`PUBLIC_CONTROLLER_NAME`, `_NIF`, `_ADDRESS` y `PUBLIC_CONTACT_EMAIL`, ver `.env.example`) son obligatorias en producción: sin ellas el build de `main` falla. En preview, usar datos ficticios.
 
 ## Datos
 
