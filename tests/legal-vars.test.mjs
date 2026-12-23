@@ -16,7 +16,7 @@ const ALL = [...LANDING, ...LEGAL];
 const builds = new Map();
 function buildWith(extraEnv, pages = ALL) {
   // Empty (not deleted): process env wins over any local .env that Astro would also read.
-  const env = { ...Object.fromEntries(Object.keys(VARS).map((k) => [k, ""])), CF_PAGES_BRANCH: "", PUBLIC_ANALYTICS_ENABLED: "", ...extraEnv };
+  const env = { ...Object.fromEntries(Object.keys(VARS).map((k) => [k, ""])), CF_PAGES_BRANCH: "", PUBLIC_ANALYTICS_ENABLED: "", PUBLIC_CF_BEACON_TOKEN: "", ...extraEnv };
   const key = JSON.stringify(env);
   if (!builds.has(key)) builds.set(key, buildPages(env, ALL));
   return pages.map((page) => builds.get(key)[ALL.indexOf(page)]).join("");
@@ -65,17 +65,17 @@ test("both legal pages cover Turnstile, the legal notice and their own canonical
   }
 });
 
-test("the analytics text appears only with the flag on", () => {
+test("the analytics text appears only with the flag on and a valid token", () => {
   const texts = [/Cloudflare Web Analytics/, /durante 7 días y, después/, /, además de medición de visitas\./, /for 7 days and, after that/, /, as well as visit measurement\./];
   const off = buildWith(VARS, LEGAL);
   for (const t of texts) assert.doesNotMatch(off, t);
-  assert.doesNotMatch(buildWith({ ...VARS, PUBLIC_ANALYTICS_ENABLED: "false" }, LEGAL), /Web Analytics/);
-  const on = buildWith({ ...VARS, PUBLIC_ANALYTICS_ENABLED: "true" }, LEGAL);
+  assert.doesNotMatch(buildWith({ ...VARS, PUBLIC_ANALYTICS_ENABLED: "true" }, LEGAL), /Web Analytics/);
+  const on = buildWith({ ...VARS, PUBLIC_ANALYTICS_ENABLED: "true", PUBLIC_CF_BEACON_TOKEN: "0".repeat(32) }, LEGAL);
   for (const t of texts) assert.match(on, t);
   clean(on);
 });
 
 test("production builds fail when a variable is missing", () => {
-  assert.throws(() => buildWith({ ...VARS, PUBLIC_CONTROLLER_NIF: "", CF_PAGES_BRANCH: "main" }, LEGAL));
+  assert.throws(() => buildWith({ ...VARS, PUBLIC_CONTROLLER_NIF: "", CF_PAGES_BRANCH: "main" }, LEGAL), /Missing build variables for production: PUBLIC_CONTROLLER_NIF/);
   clean(buildWith({ ...VARS, CF_PAGES_BRANCH: "main" }, LEGAL));
 });

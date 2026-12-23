@@ -1,3 +1,5 @@
+import { legalValue } from "./legal.js";
+
 // Cloudflare Web Analytics beacon (#279). Off unless the flag is exactly "true" and the token looks valid.
 // The token is public (it ends up in the page); a build variable change needs a redeploy to apply.
 export function beaconToken(env) {
@@ -6,15 +8,11 @@ export function beaconToken(env) {
   return /^[A-Za-z0-9]{16,64}$/.test(token) ? token : null;
 }
 
-// Privacy-policy fragments for the analytics (Legal, #279). Returned only with the flag on, so the
-// /privacidad pages (#90) include them without showing them when analytics is off.
+// Privacy-policy fragments for the analytics (Legal, #279). Returned only when the beacon is included, so the
+// /privacidad pages (#90) include them without showing them when nothing is measured.
 // The contact email comes from the legal variables, never as a visible {{...}}.
-import { legalValue } from "./legal.js";
-
-const enabled = (env) => (env.PUBLIC_ANALYTICS_ENABLED ?? "").trim() === "true";
-
 export function analyticsNotice(env, lang) {
-  if (!enabled(env)) return null;
+  if (!beaconToken(env)) return null;
   const mail = legalValue(env, "PUBLIC_CONTACT_EMAIL", lang);
   return lang === "en"
     ? {

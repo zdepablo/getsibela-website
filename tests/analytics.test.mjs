@@ -29,15 +29,16 @@ test("flag on without a valid token: no beacon", () => {
   }
 });
 
-test("privacy fragments appear only with the flag on, with no {{...}} left", async () => {
+test("privacy fragments appear only when the beacon does, with no {{...}} left", async () => {
   const { analyticsNotice } = await import("../src/analytics.js");
   for (const lang of ["es", "en"]) {
     assert.equal(analyticsNotice({}, lang), null);
     assert.equal(analyticsNotice({ PUBLIC_ANALYTICS_ENABLED: "false" }, lang), null);
-    const n = analyticsNotice({ PUBLIC_ANALYTICS_ENABLED: "true", PUBLIC_CONTACT_EMAIL: "a@example.test" }, lang);
+    const n = analyticsNotice({ PUBLIC_ANALYTICS_ENABLED: "true", PUBLIC_CF_BEACON_TOKEN: TOKEN, PUBLIC_CONTACT_EMAIL: "a@example.test" }, lang);
     assert.ok(n.purpose.includes("a@example.test"));
     assert.doesNotMatch(JSON.stringify(n), /\{\{|undefined/);
-    const bare = analyticsNotice({ PUBLIC_ANALYTICS_ENABLED: "true" }, lang);
+    assert.equal(analyticsNotice({ PUBLIC_ANALYTICS_ENABLED: "true", PUBLIC_CF_BEACON_TOKEN: "short" }, lang), null);
+    const bare = analyticsNotice({ PUBLIC_ANALYTICS_ENABLED: "true", PUBLIC_CF_BEACON_TOKEN: TOKEN }, lang);
     assert.match(bare.purpose, /\[(pendiente|pending): /);
   }
 });
