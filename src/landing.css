@@ -82,7 +82,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .legal-links { display: flex; flex-wrap: wrap; column-gap: var(--space-5); }
 .legal-links a { display: inline-flex; align-items: center; min-height: var(--size-touch); }
 /* Legal pages: a single reading column. */
-.prose { --size-content: 42rem; padding-block: var(--space-5); overflow-wrap: break-word; }
+.prose { --size-content: 42rem; --text-hero: 2rem; --text-section: 1.5rem; padding-block: var(--space-5); overflow-wrap: break-word; }
 .prose h2 { margin: var(--space-7) 0 var(--space-4); }
 .prose li + li { margin-top: var(--space-3); }
 .prose ul { padding-left: 1.25em; }
