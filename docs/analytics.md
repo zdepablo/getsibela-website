@@ -30,3 +30,7 @@ Turning it on in production needs Legal's confirmation of the required notice an
 ## Tests
 
 `npm test` (`tests/analytics.test.mjs`): flag on with token, flag absent, flag `false`, and flag on with an invalid token.
+
+## Privacy text (Legal, 23 Dec)
+
+`analyticsNotice(env, lang)` in `src/analytics.js` returns the four fragments (purpose, retention, sharing, cookies) in ES/EN, or `null` with the flag off. The `/privacidad` page (#90) must render them through it. The page does not exist yet: **do not turn the flag on in production until `/privacidad` is published with this text.**
